@@ -1,0 +1,35 @@
+{
+  "input": "data/意向明细.jsonl",
+  "templatesDir": "tools/templates",
+  "workshopUrl": "https://mf-ai-workshop.pages.dev/",
+  "materialsUrl": "https://mf-ai-workshop.pages.dev/",
+  "unsubscribeUrl": "mailto:307785206@qq.com?subject=unsubscribe",
+  "quietHours": { "start": 21, "end": 9 },
+  "frequencyCap": { "perWeek": 2 },
+  "replyGrades": ["S", "A"],
+  "ledger": {
+    "log": "data/dispatch-log.jsonl",
+    "outbox": "data/outbox.jsonl",
+    "preview": "data/dispatch-preview.jsonl",
+    "suppression": "data/suppression.json"
+  },
+  "segments": {
+    "S": ["email", "sms"],
+    "A": ["email", "group"],
+    "B": ["email", "group"],
+    "C": ["email"],
+    "default": ["email"]
+  },
+  "channels": {
+    "email": { "enabled": true, "fromName": "校准力·铭方AI" },
+    "sms": {
+      "enabled": false,
+      "provider": "aliyun",
+      "regionId": "cn-hangzhou",
+      "signName": "铭方咨询",
+      "templateCode": ""
+    },
+    "group": { "enabled": true, "provider": "feishu" },
+    "wechatBot": { "enabled": false, "webhook": "", "target": "" }
+  }
+}

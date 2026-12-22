@@ -1,0 +1,26 @@
+# 依赖与本机工具（不进仓库）
+node_modules/
+wxauto/
+_JingView/
+GlobeStream3D/
+
+# 本机配置与密钥（绝不提交）
+.config/
+secrets.local.json
+keys/
+*.pem
+.env
+
+# 采集数据与解密明文（含个人信息，仅存本机）
+data/
+
+# 构建/会话缓存
+.wrangler/
+.omo/
+__pycache__/
+*.pyc
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db

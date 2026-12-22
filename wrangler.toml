@@ -1,0 +1,18 @@
+# Cloudflare Pages 项目配置（Pages Functions + D1 的绑定来源）
+# 官方要求：使用 Wrangler 配置文件时 pages_build_output_dir 必填。
+# 文档：https://developers.cloudflare.com/pages/functions/wrangler-configuration/
+
+name = "mf-ai-workshop"
+compatibility_date = "2026-10-26"
+pages_build_output_dir = "deploy"
+
+# D1 数据库：mf-ai-workshop（2026-12-05 创建于 WNAM）
+[[d1_databases]]
+binding = "DB"
+database_name = "mf-ai-workshop"
+database_id = "6e90d94f-d5e5-47f3-b072-78a87c568ed0"
+
+[vars]
+ACTIVITY_END = "2027-12-31T23:59:59+08:00"
+IP_LIMIT_PER_MINUTE = "6"
+DUP_WINDOW_MINUTES = "5"

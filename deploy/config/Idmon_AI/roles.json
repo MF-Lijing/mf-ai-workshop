@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "ownership": "host",
+  "roles": {
+    "host": {
+      "label": "主办方",
+      "scope": "all"
+    },
+    "exhibitor": {
+      "label": "参与单位",
+      "scope": "own_unit"
+    },
+    "collector": {
+      "label": "采集人",
+      "scope": "own"
+    },
+    "visitor": {
+      "label": "参与人",
+      "scope": "self"
+    },
+    "custodian": {
+      "label": "托管方",
+      "scope": "ops_only",
+      "canReadData": false
+    }
+  },
+  "permissions": {
+    "host": [
+      "activity:create",
+      "form:config",
+      "data:readAll",
+      "export:all",
+      "scoring:config"
+    ],
+    "exhibitor": [
+      "data:readOwnUnit",
+      "export:ownUnit",
+      "capture"
+    ],
+    "collector": [
+      "data:readOwn",
+      "export:own",
+      "capture"
+    ],
+    "visitor": [
+      "capture:self"
+    ],
+    "custodian": [
+      "deploy",
+      "backup",
+      "monitor"
+    ]
+  },
+  "collectorMode": {
+    "allowCustomName": false,
+    "defaultName": "校准力·铭方AI",
+    "fixedCollector": "校准力·铭方AI",
+    "requirePhone": true,
+    "requireEmail": false,
+    "phonePattern": "^1[3-9]\\d{9}$",
+    "label": "采集人",
+    "hint": "本活动由扫码自助填写，采集人固定为 校准力·铭方AI。",
+    "switchTitle": "切换采集人",
+    "nameLabel": "姓名",
+    "namePlaceholder": "校准力·铭方AI",
+    "phoneLabel": "手机号",
+    "phonePlaceholder": "11 位手机号",
+    "phoneHint": "仅用于紧急联系与微信添加",
+    "emailLabel": "邮箱",
+    "emailPlaceholder": "选填",
+    "emailHint": "选填，用于接收工作坊资料",
+    "names": [
+      "校准力·铭方AI"
+    ],
+    "codes": {
+      "校准力·铭方AI": "mf-workshop"
+    }
+  }
+}

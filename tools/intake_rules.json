@@ -1,0 +1,101 @@
+{
+  "version": "1.0",
+  "source": "校准力·铭方AI表单优化要求v1.0 · Part 1 评分规则",
+  "maxBase": 100,
+  "maxBonus": 10,
+  "contact": {
+    "emailPoints": 5,
+    "githubPoints": 15
+  },
+  "identity": {
+    "weights": {
+      "创业者/独立开发者": 10,
+      "管理（经营/业务/管理）": 10,
+      "在职（销售/技术/产品/设计）": 7,
+      "学生/研究者": 5,
+      "其他": 2
+    }
+  },
+  "problem": {
+    "longTextMin": 21,
+    "longTextPoints": 5,
+    "keywordPoints": 10,
+    "logicPoints": 5,
+    "logicMinLength": 15,
+    "keywords": [
+      "Agent", "智能体", "RAG", "检索增强", "知识库", "向量", "embedding", "Embedding",
+      "大模型", "LLM", "模型", "微调", "训练", "提示词", "prompt", "Prompt",
+      "工作流", "workflow", "自动化", "提效", "降本", "部署", "上线", "私有化",
+      "API", "接口", "插件", "脚本", "爬虫", "数据清洗", "数据分析", "报表", "看板",
+      "OCR", "识别", "文档", "PDF", "Excel", "表格",
+      "客服", "销售", "营销", "运营", "财务", "法务", "人事", "招聘", "供应链", "ERP", "CRM",
+      "飞书", "钉钉", "企业微信", "微信", "小程序", "网站", "系统", "工具", "平台",
+      "Python", "JavaScript", "TypeScript", "Java", "SQL", "GitHub",
+      "n8n", "Dify", "Coze", "LangChain", "LlamaIndex", "OpenAI", "Claude", "DeepSeek", "Qwen"
+    ],
+    "logicMarkers": [
+      "因为", "所以", "结果", "最终", "从", "到", "先", "再", "然后", "最后",
+      "以前", "现在", "原来", "后来", "但是", "不过", "提升", "降低", "节省",
+      "减少", "缩短", "替代", "相比"
+    ]
+  },
+  "want": {
+    "longTextMin": 21,
+    "longTextPoints": 5,
+    "concretePoints": 15,
+    "objectWords": [
+      "Agent", "智能体", "应用", "App", "app", "小程序", "网站", "系统", "工具",
+      "工作流", "流程", "知识库", "机器人", "Bot", "助手", "看板", "平台", "接口",
+      "API", "插件", "方案", "原型", "Demo", "demo", "自动化", "报表",
+      "客服", "销售", "财务", "文档", "爬虫", "RAG", "模型", "大模型", "LLM"
+    ],
+    "actionWords": [
+      "做", "搭", "建", "接", "接入", "部署", "上线", "跑通", "落地", "实现",
+      "生成", "训练", "微调", "集成", "迁移", "替换", "自动化", "改造", "优化"
+    ]
+  },
+  "coCreation": {
+    "cap": 30,
+    "optionPoints": {
+      "分享案例做 15 分钟分享": 10,
+      "帮忙测试反馈 Agent 或工作流": 5,
+      "贡献设计、前端、文案、视频等技能": 8,
+      "有真实业务场景愿意被拆解": 15,
+      "暂时只想学习观察": 0
+    },
+    "detailMinLength": 16,
+    "detailPoints": 10,
+    "detailCap": 10
+  },
+  "bonus": {
+    "emailAndGithubPoints": 5,
+    "bothSignalsPoints": 5,
+    "signalQualityMin": 15
+  },
+  "grades": [
+    {
+      "grade": "S",
+      "min": 85,
+      "labels": ["priority:S", "high-signal"],
+      "action": "立即短信/微信邀请；发专属邀请；人工 1:1 跟进"
+    },
+    {
+      "grade": "A",
+      "min": 65,
+      "labels": ["priority:A", "active-member"],
+      "action": "拉入核心微信群；推送案例与演示；邮件发送进阶指南"
+    },
+    {
+      "grade": "B",
+      "min": 40,
+      "labels": ["priority:B"],
+      "action": "自动欢迎；拉入大群/观察群；发送公开课程资料"
+    },
+    {
+      "grade": "C",
+      "min": 0,
+      "labels": ["priority:C", "observe"],
+      "action": "仅归档，不打扰"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>校准力·铭方AI</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; background: #F5F7F9; color: #0F1720;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  }
+  .card {
+    width: 100%; max-width: 440px; padding: 32px 28px 26px;
+    background: #fff; border: 1px solid #E3E8ED; border-radius: 16px;
+    box-shadow: 0 1px 2px #E3E8ED, 0 8px 24px rgba(15,23,32,.06);
+  }
+  /* logo 是 22677×2753（约 8.2:1）的无背景横幅，不能套正方形容器：
+   * 直接按原始比例展示，宽度撑到卡片可用宽，高随比例走 */
+  .mark {
+    width: 100%; max-width: 560px; margin: 6px auto 10px;
+    background: none; border: none; box-shadow: none;
+    display: block; line-height: 0;
+  }
+  .mark img { width: 100%; height: auto; object-fit: contain; background: none; }
+  h1 { margin: 18px 0 4px; font-size: 20px; }
+  .event { margin: 0 0 22px; font-size: 13px; color: #4A5560; }
+  a.entry {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 18px; margin-bottom: 10px; text-decoration: none;
+    border: 1px solid #CDD5DE; border-radius: 12px; color: inherit;
+    transition: border-color .16s ease, background .16s ease;
+  }
+  a.entry:hover { border-color: #000066; background: #EDEDF4; }
+  a.entry b { display: block; font-size: 15px; margin-bottom: 3px; }
+  a.entry span { font-size: 12.5px; color: #7B8794; }
+  a.entry i { font-style: normal; color: #000066; font-weight: 700; }
+  /* 页脚信息用仿宋调性：Windows 有"仿宋/FangSong"，Mac 掉到楷体/衬线兜底，
+   * 字号再小一号（10px），作安静的非正文注脚 */
+  .foot {
+    margin-top: 18px; font-size: 10px; color: #8A949E; line-height: 1.75;
+    font-family: FangSong, "仿宋", STFangsong, "华文仿宋", KaiTi, serif;
+  }
+  .foot .privacy-label { font-style: italic; font-weight: 700; }
+  .foot .privacy-body { font-style: italic; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark"><img src="./config/Idmon_AI/assets/logo.png" alt=""></div>
+
+    
+    <a class="entry" href="./apps/visitor/?config=../../config/Idmon_AI/&v=20261205c">
+      <span><b>用户登记</b><span>扫码或点开即可填写共创邀请，加密后提交</span></span>
+      <i>进入 →</i>
+    </a>
+
+    <p class="foot">首次打开后页面会缓存到本机，断网也能继续使用。<br>
+<span class="privacy-label">隐私说明：</span><span class="privacy-body">填写内容在你的浏览器里加密后上传，云端只存加密结果；解密私钥由铭方咨询本机保管，信息仅用于本次工作坊沟通与共创跟进，不用于其他用途。</span></p>
+  </div>
+</body>
+</html>

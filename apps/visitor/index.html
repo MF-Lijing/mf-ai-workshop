@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>信息登记</title>
+<link rel="stylesheet" href="../../runtime/_shared/base.css?v=20261205i">
+<link rel="stylesheet" href="app.css?v=20261205i">
+</head>
+<body>
+
+<div class="app visitor-app">
+
+  <header class="app-header">
+    <div class="brand">
+      <div data-brand-logo></div>
+      <div class="brand-text">
+        <div class="brand-name"><span data-brand="appName"></span><span class="brand-sep"> · </span><span data-brand="event"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <p class="app-subtitle" data-brand="subtitle" data-brand-hide-empty></p>
+  <p class="app-manifesto" data-brand="description" data-brand-hide-empty></p>
+
+  <main class="visitor-main">
+
+    <section id="viewForm" class="view is-active">
+      <div class="demo-banner" id="demoBanner" hidden>
+        演示模式：当前未配置上传地址，提交的记录只保存在本机浏览器，不会发送到任何服务器。
+      </div>
+      <div class="queue-banner" id="queueBanner" hidden></div>
+      <div class="form-panel" id="formPanel"></div>
+    </section>
+
+    <section id="viewResult" class="view" hidden>
+      <div class="result-card" id="resultCard">
+        <div class="result-mark" id="resultMark"></div>
+        <h2 class="result-title" id="resultTitle"></h2>
+        <p class="result-text" id="resultText"></p>
+        <button type="button" class="btn-ghost" id="againBtn">再填一份</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="configPanel"></div>
+
+  <footer class="app-footer">
+    填写内容在你的浏览器里加密后上传，云端只存密文；解密私钥由铭方咨询本机保管，信息仅用于本次工作坊沟通与共创跟进，不用于其他用途。
+  </footer>
+
+</div>
+
+<script src="../../engine/scoring.js?v=20261205i"></script>
+<script src="../../engine/crypto.js?v=20261205i"></script>
+<script src="../../runtime/_shared/config-loader.js?v=20261205i"></script>
+<script src="../../runtime/_shared/branding.js?v=20261205i"></script>
+<script src="../../runtime/_shared/form-renderer.js?v=20261205i"></script>
+<script src="../../runtime/_shared/app-shell.js?v=20261205i"></script>
+<script src="upload.config.js?v=20261205i"></script>
+<script src="app.js?v=20261205i"></script>
+<script src="../../runtime/_shared/sw-register.js?v=20261205i"></script>
+
+</body>
+</html>

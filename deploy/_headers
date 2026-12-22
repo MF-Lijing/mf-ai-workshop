@@ -1,0 +1,17 @@
+/apps/visitor/
+  Cache-Control: no-store
+
+/apps/visitor/index.html
+  Cache-Control: no-store
+
+/apps/visitor/app.js
+  Cache-Control: no-cache
+
+/apps/visitor/upload.config.js
+  Cache-Control: no-cache
+
+/config/*
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache

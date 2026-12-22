@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "imapflow": "^2.15.0",
+    "jsqr": "^1.4.0",
+    "mailparser": "^3.15.5",
+    "nodemailer": "^10.2.1",
+    "qrcode": "^1.5.4"
+  }
+}

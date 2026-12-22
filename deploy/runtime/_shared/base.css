@@ -1,0 +1,714 @@
+/* 通用客户信息采集系统 · 基础样式
+ *
+ * 规则：本文件不出现任何具体品牌色，颜色全部来自 branding.js 注入的
+ * --brand-* 变量与下面这套中性色。换客户只换 branding.json，不改 CSS。
+ */
+
+:root {
+  color-scheme: light;
+
+  /* 中性色 */
+  --bg: #F5F7F9;
+  --surface: #FFFFFF;
+  --surface-sunken: #FAFBFC;
+  --ink: #0F1720;
+  --ink-2: #4A5560;
+  --ink-3: #7B8794;
+  --line: #E3E8ED;
+  --line-strong: #CDD5DE;
+  --danger: #B3261E;
+  --danger-soft: #FCEEED;
+  --ok: #1E7B4D;
+
+  /* 品牌色兜底（branding.js 会覆盖） */
+  --brand-primary: #1F4E5F;
+  --brand-accent: #1F4E5F;
+  --brand-on-primary: #FFFFFF;
+  --brand-primary-soft: #EDF2F4;
+  --brand-primary-mist: #F6F9FA;
+  --brand-primary-line: #C7D5DA;
+  --brand-primary-ink: #163744;
+  --brand-shadow: 0 1px 2px #E3E8ED, 0 8px 24px rgba(15, 23, 32, 0.06);
+
+  /* 尺度 */
+  --r-card: 14px;
+  --r-field: 10px;
+  --r-pill: 999px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[hidden] { display: none !important; }
+
+/* ------------------------------------------------------------ 布局 */
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--sp-5) var(--sp-4) var(--sp-7);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--brand-shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+[data-brand-logo] {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--brand-primary);
+}
+
+[data-brand-logo].is-text-mark { background: var(--brand-primary); }
+
+.brand-mark {
+  color: var(--brand-on-primary);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--surface);
+}
+
+.brand-partner-img {
+  max-height: 34px;
+  max-width: 120px;
+  object-fit: contain;
+}
+
+.brand-text { min-width: 0; }
+
+.brand-name {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-event {
+  font-size: 13px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex: 0 0 auto;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary-ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-ghost {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.app-subtitle {
+  margin: var(--sp-4) 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  margin-top: var(--sp-5);
+  align-items: start;
+}
+
+/* grid / flex 子项默认 min-width:auto，会被不换行的内容撑破父级，
+   在手机窄屏上表现为整页横向溢出、右侧被裁掉。必须显式归零。 */
+.app-main > *,
+.form-group-body > *,
+.field > *,
+.choices > * {
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------- 表单区 */
+
+.form-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--brand-shadow);
+  padding: var(--sp-5);
+}
+
+.form-group + .form-group {
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line);
+}
+
+.form-group-title {
+  margin: 0 0 var(--sp-4);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  text-transform: none;
+}
+
+.form-group-body {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-label {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field-required {
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-field);
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  appearance: none;
+}
+
+textarea.field-input {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.field-input::placeholder { color: var(--ink-3); }
+
+.field-input:hover { border-color: var(--brand-primary-line); }
+
+.field-input:focus {
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 3px var(--brand-primary-soft);
+  background: var(--surface);
+}
+
+.field.has-error .field-input {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.field-hint {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+.field-error {
+  font-size: 12.5px;
+  color: var(--danger);
+  font-weight: 500;
+}
+
+/* 选项卡片 */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-field);
+  background: var(--surface);
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+  user-select: none;
+}
+
+.choice:hover {
+  border-color: var(--brand-primary-line);
+  background: var(--brand-primary-mist);
+}
+
+.choice-input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--brand-accent);
+  flex: 0 0 auto;
+}
+
+.choice-text { white-space: nowrap; }
+
+/* 窄屏下允许选项文字换行，否则长选项会把卡片撑出容器 */
+@media (max-width: 520px) {
+  .choice-text { white-space: normal; }
+  .choice { max-width: 100%; }
+}
+
+/* 选中态。两条规则并列而非合并选择器：旧版 WebView 不认识 :has() 时
+   整条规则会被丢弃，is-checked 由 form-renderer.js 打类名兜底。 */
+.choice.is-checked,
+.choice:has(.choice-input:checked) {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  box-shadow: inset 0 0 0 1px var(--brand-primary);
+}
+
+.choice.is-checked .choice-text,
+.choice:has(.choice-input:checked) .choice-text {
+  color: var(--brand-primary-ink);
+  font-weight: 600;
+}
+
+.choice:has(.choice-input:focus-visible) {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+.field-custom { margin-top: 8px; }
+
+.field-voice-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: 6px;
+}
+
+.voice-btn {
+  min-height: 32px;
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brand-primary-ink);
+  background: var(--brand-primary-soft);
+  border: 1px solid var(--brand-primary-line);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.voice-btn:hover { background: var(--brand-primary-mist); }
+
+.voice-btn.is-recording {
+  color: #FFFFFF;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.field-voice-hint {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.field-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.5;
+  padding: 10px 12px;
+  background: var(--brand-primary-mist);
+  border: 1px dashed var(--brand-primary-line);
+  border-radius: var(--r-field);
+}
+
+.consent-input {
+  margin-top: 3px;
+  accent-color: var(--brand-accent);
+  flex: 0 0 auto;
+}
+
+.field-static {
+  padding: 10px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-field);
+  background: var(--surface-sunken);
+}
+
+.field-static-text {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.form-actions {
+  margin-top: var(--sp-6);
+  display: flex;
+  gap: var(--sp-3);
+}
+
+.btn-primary {
+  min-height: 46px;
+  padding: 0 24px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--brand-on-primary);
+  background: var(--brand-primary);
+  border: 1px solid var(--brand-primary);
+  border-radius: var(--r-field);
+  cursor: pointer;
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------- 评分区 */
+
+.score-panel {
+  position: sticky;
+  top: var(--sp-5);
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.score-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--brand-shadow);
+  padding: var(--sp-5);
+}
+
+.score-empty {
+  text-align: center;
+  padding: var(--sp-6) var(--sp-4);
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+.score-empty strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.score-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.score-priority {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.priority-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--brand-on-primary);
+  background: var(--brand-primary);
+}
+
+.priority-letter.tier-a { background: #B3261E; color: #FFFFFF; }
+.priority-letter.tier-b { background: #B5761A; color: #FFFFFF; }
+.priority-letter.tier-c { background: var(--ink-3); color: #FFFFFF; }
+
+.priority-label {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.priority-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.score-rank {
+  text-align: right;
+}
+
+.score-rank-value {
+  font-size: 30px;
+  font-weight: 750;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.score-rank-label {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.meters {
+  display: grid;
+  gap: var(--sp-4);
+  padding-top: var(--sp-4);
+}
+
+.meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.meter-name { font-weight: 600; color: var(--ink-2); }
+
+.meter-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.meter-value b {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.meter-bar {
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--brand-primary-mist);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0;
+  border-radius: var(--r-pill);
+  background: var(--brand-accent);
+  transition: width 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.meter-fill.tier-high { background: var(--ok); }
+.meter-fill.tier-mid { background: #B5761A; }
+.meter-fill.tier-low { background: var(--ink-3); }
+
+.section-title {
+  margin: 0 0 var(--sp-3);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+.evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.evidence-chip {
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--brand-primary-mist);
+  border: 1px solid var(--brand-primary-line);
+  color: var(--brand-primary-ink);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.evidence-empty {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.advice {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+
+.advice-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+/* 配置错误面板 */
+.config-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--brand-shadow);
+  padding: var(--sp-6);
+  margin-top: var(--sp-5);
+}
+
+.config-panel h2 {
+  margin: 0 0 var(--sp-3);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.config-panel.failed h2 { color: var(--danger); }
+
+.config-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+.config-list li::marker { color: var(--danger); }
+.config-panel .config-list.warn li::marker { color: #B5761A; }
+
+.app-footer {
+  margin-top: var(--sp-6);
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+/* ---------------------------------------------------------- 响应式 */
+
+@media (max-width: 900px) {
+  .app { padding: var(--sp-4) var(--sp-3) var(--sp-6); }
+
+  .app-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+
+  .score-panel {
+    position: static;
+    order: 2;
+  }
+
+  .form-panel { padding: var(--sp-4); }
+  .score-card { padding: var(--sp-4); }
+
+  .app-header {
+    padding: var(--sp-3) var(--sp-4);
+    flex-wrap: wrap;
+  }
+
+  .header-meta { display: none; }
+}
+
+@media (max-width: 420px) {
+  .priority-letter { width: 46px; height: 46px; font-size: 22px; }
+  .score-rank-value { font-size: 26px; }
+  .choices { gap: 6px; }
+  .choice { padding: 10px 12px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
+
+@media print {
+  body { background: #FFFFFF; }
+  .score-panel { position: static; }
+  .form-actions, .voice-btn { display: none; }
+}

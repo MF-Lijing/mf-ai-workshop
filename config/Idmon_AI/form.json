@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "1.0",
+  "groups": [
+    {
+      "id": "contact",
+      "label": "基本信息",
+      "order": 1
+    },
+    {
+      "id": "profile",
+      "label": "你的状态",
+      "order": 2
+    },
+    {
+      "id": "signals",
+      "label": "AI 实战",
+      "order": 3
+    },
+    {
+      "id": "co-create",
+      "label": "共创意向",
+      "order": 4
+    },
+    {
+      "id": "consent",
+      "label": "联系许可",
+      "order": 5
+    }
+  ],
+  "fields": [
+    {
+      "key": "visitorName",
+      "group": "contact",
+      "label": "姓名",
+      "type": "text",
+      "required": true,
+      "sensitivity": "normal",
+      "placeholder": "怎么称呼你",
+      "maxLength": 30
+    },
+    {
+      "key": "phone",
+      "group": "contact",
+      "label": "手机号",
+      "type": "tel",
+      "required": true,
+      "sensitivity": "normal",
+      "placeholder": "11 位手机号",
+      "maxLength": 20,
+      "validationPattern": "^1[3-9]\\d{9}$",
+      "validationHint": "仅做格式提示，不联网校验",
+      "hint": "用于紧急联系与微信添加"
+    },
+    {
+      "key": "email",
+      "group": "contact",
+      "label": "邮箱",
+      "type": "email",
+      "required": false,
+      "sensitivity": "normal",
+      "placeholder": "选填",
+      "maxLength": 80,
+      "hint": "用于接收 Workshop 文档与 Issue 通知，会提高优先级"
+    },
+    {
+      "key": "github",
+      "group": "contact",
+      "label": "GitHub",
+      "type": "text",
+      "required": false,
+      "sensitivity": "normal",
+      "placeholder": "选填，例如 octocat",
+      "maxLength": 60,
+      "hint": "在 Issue 中 @ 你；提交会进入共创看板，显著提高优先级"
+    },
+    {
+      "key": "status",
+      "group": "profile",
+      "label": "当前状态",
+      "type": "choice",
+      "required": true,
+      "sensitivity": "normal",
+      "options": [
+        "在职（销售/技术/产品/设计）",
+        "管理（经营/业务/管理）",
+        "创业者/独立开发者",
+        "学生/研究者",
+        "其他"
+      ]
+    },
+    {
+      "key": "problemSolved",
+      "group": "signals",
+      "label": "最近用 AI 解决的实际问题",
+      "type": "textarea",
+      "required": false,
+      "sensitivity": "normal",
+      "placeholder": "例如：用 RAG 搭了部门知识库，把查规范的时间从半小时降到两分钟",
+      "maxLength": 500,
+      "hint": "具体场景、用了什么、结果如何，越具体越有帮助"
+    },
+    {
+      "key": "wantToBuild",
+      "group": "signals",
+      "label": "最想带走的可运行东西",
+      "type": "textarea",
+      "required": false,
+      "sensitivity": "normal",
+      "placeholder": "例如：一个能接入我们 ERP 的 Agent 部署方案",
+      "maxLength": 500,
+      "hint": "你希望工作坊结束时手里多出什么"
+    },
+    {
+      "key": "contribution",
+      "group": "co-create",
+      "label": "共创意向",
+      "type": "multiChoice",
+      "required": false,
+      "sensitivity": "normal",
+      "options": [
+        "分享案例做 15 分钟分享",
+        "帮忙测试反馈 Agent 或工作流",
+        "贡献设计、前端、文案、视频等技能",
+        "有真实业务场景愿意被拆解",
+        "暂时只想学习观察"
+      ]
+    },
+    {
+      "key": "contributionDetail",
+      "group": "co-create",
+      "label": "具体说明",
+      "type": "textarea",
+      "required": false,
+      "sensitivity": "normal",
+      "placeholder": "想分享的案例、能测什么、能贡献什么、业务场景是什么",
+      "maxLength": 500
+    },
+    {
+      "key": "consent",
+      "group": "consent",
+      "label": "联系许可",
+      "type": "multiChoice",
+      "required": false,
+      "sensitivity": "normal",
+      "options": [
+        "同意接收活动与资料推送（可随时退订）"
+      ],
+      "hint": "只用于工作坊活动通知与资料推送；不勾选也能正常提交。"
+    }
+  ],
+  "voice": {
+    "language": "zh-CN",
+    "prompt": "请说出内容",
+    "unavailableHint": "本机语音识别不可用，请改用键盘输入"
+  }
+}

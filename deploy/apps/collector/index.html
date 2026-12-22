@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<title>采集员端</title>
+<link rel="stylesheet" href="../../runtime/_shared/base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="app tool-app">
+
+  <header class="tool-bar">
+    <div class="brand">
+      <div data-brand-logo></div>
+      <div class="brand-text">
+        <div class="brand-name" data-brand="appName"></div>
+        <div class="brand-event" data-brand="event" data-brand-hide-empty></div>
+      </div>
+    </div>
+    <div class="tool-meta">
+      <button type="button" class="collector-chip" id="collectorBtn">设置采集人</button>
+      <span class="counter" id="counter">0 条</span>
+    </div>
+  </header>
+
+  <nav class="tab-bar" id="tabBar">
+    <button type="button" class="tab is-active" data-view="form">采集</button>
+    <button type="button" class="tab" data-view="list">记录</button>
+  </nav>
+
+  <main class="tool-main">
+
+    <section id="viewForm" class="view is-active">
+      <div class="offline-banner" id="offlineBanner" hidden>当前无网络。不影响采集，记录先存在本机，收工后统一导出。</div>
+      <div class="form-panel" id="formPanel"></div>
+    </section>
+
+    <section id="viewScore" class="view" hidden>
+      <div class="saved-banner" id="savedBanner">已保存到本机</div>
+      <aside class="score-panel is-static" id="scorePanel"></aside>
+      <div class="score-actions">
+        <button type="button" class="btn-primary" id="nextBtn">下一位</button>
+      </div>
+    </section>
+
+    <section id="viewList" class="view" hidden>
+      <div class="list-toolbar">
+        <div class="list-summary" id="listSummary"></div>
+        <div class="list-actions">
+          <button type="button" class="btn-ghost" id="exportBtn">导出 CSV</button>
+          <button type="button" class="btn-ghost btn-danger" id="clearBtn">清空</button>
+        </div>
+      </div>
+      <div id="listPanel"></div>
+    </section>
+
+  </main>
+
+  <div id="configPanel"></div>
+</div>
+
+<!-- 采集人设置 / 切换 -->
+<div class="modal" id="collectorModal" hidden>
+  <div class="modal-card">
+    <h2 class="modal-title">本次由谁采集</h2>
+    <p class="modal-hint">姓名会写进每条记录，导出时按采集人分列。换人时点顶部按钮即可。</p>
+    <input type="text" class="field-input" id="collectorInput" maxlength="20" placeholder="例如：李工" autocomplete="off">
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" id="collectorCancel">取消</button>
+      <button type="button" class="btn-primary" id="collectorConfirm">确定</button>
+    </div>
+  </div>
+</div>
+
+<script src="../../engine/scoring.js"></script>
+<script src="../../runtime/_shared/config-loader.js"></script>
+<script src="../../runtime/_shared/branding.js"></script>
+<script src="../../runtime/_shared/form-renderer.js"></script>
+<script src="../../runtime/_shared/app-shell.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+<script src="../../runtime/_shared/sw-register.js"></script>
+
+</body>
+</html>

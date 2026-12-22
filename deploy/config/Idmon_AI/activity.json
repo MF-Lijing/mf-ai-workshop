@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0",
+  "id": "mf-ai-workshop-2026",
+  "name": "校准力·铭方AI · 共创邀请",
+  "type": "workshop",
+  "host": {
+    "name": "铭方咨询",
+    "contact": "",
+    "organizer": "铭方咨询"
+  },
+  "owner": {
+    "name": "铭方咨询",
+    "isPayingClient": true,
+    "dataOwner": true
+  },
+  "time": {
+    "start": "2026-12-05",
+    "end": "2027-12-31",
+    "timezone": "Asia/Shanghai"
+  },
+  "venue": {
+    "name": "校准力·铭方AI",
+    "city": "苏州",
+    "booth": ""
+  },
+  "theme": "从听懂 AI 到做出可运行的东西",
+  "channels": [
+    "qr"
+  ],
+  "lifecycle": {
+    "dataRetentionDays": 365,
+    "sensitiveRetentionDays": 90
+  },
+  "description": "扫码填写共创邀请。表单内容加密后存入 Cloudflare D1，私钥只在铭方本机；我们会按信息完整度与共创意向分级跟进。"
+}

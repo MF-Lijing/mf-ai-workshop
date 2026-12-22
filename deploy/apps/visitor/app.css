@@ -1,0 +1,162 @@
+/* 访客端的补充样式。基础视觉来自 runtime/_shared/base.css。 */
+
+.visitor-app {
+  max-width: 560px;
+  padding-bottom: 32px;
+}
+
+.visitor-main {
+  margin-top: 20px;
+}
+
+/* 共创邀请宣言：放在副标题下，比正文轻一点，比说明重一点 */
+.app-manifesto {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  background: var(--surface);
+  border-left: 3px solid var(--brand-primary);
+  border-radius: 0 var(--r-field) var(--r-field) 0;
+}
+
+/* 头部：左侧紧凑标识 MFlogo，右侧一行「校准力·铭方AI · 共建邀请单」。
+ * MFlogo 是 1742x1087（约 1.6:1），按 60px 高显示最清楚；卡片高度与原来一致。 */
+.visitor-app .app-header {
+  padding: 6px 12px;
+}
+
+.visitor-app .brand {
+  flex: 1 1 auto;
+  width: 100%;
+  gap: 12px;
+}
+
+.visitor-app [data-brand-logo] {
+  width: 96px;
+  height: 60px;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.visitor-app .brand-logo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+}
+
+.visitor-app .brand-text { flex: 1 1 auto; }
+
+.visitor-app .brand-name {
+  font-size: 16px;
+  line-height: 1.35;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.visitor-app .brand-sep {
+  color: var(--ink-2);
+  margin: 0 2px;
+}
+
+.view { display: none; }
+.view.is-active { display: block; }
+
+/* ------------------------------------------------------------ 提示条 */
+
+.demo-banner {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #6B4E00;
+  background: #FFF8E6;
+  border: 1px dashed #E8CE8C;
+  border-radius: var(--r-field);
+}
+
+.queue-banner {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #7A4A00;
+  background: #FFF6E5;
+  border: 1px solid #F0D9A8;
+  border-radius: var(--r-field);
+}
+
+/* ---------------------------------------------------------- 结果页 */
+
+.result-card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 40px 24px 32px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--brand-shadow);
+}
+
+.result-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 4px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--brand-on-primary);
+  background: var(--brand-primary);
+  border-radius: 50%;
+}
+
+.result-mark.kind-done,
+.result-mark.kind-queued {
+  background: #1E7B4D;
+}
+
+.result-mark.kind-dup {
+  background: var(--brand-primary);
+}
+
+.result-mark.kind-failed,
+.result-mark.kind-invalidKey {
+  background: #B3261E;
+}
+
+.result-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.result-text {
+  margin: 0;
+  max-width: 32em;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.result-card .btn-ghost {
+  margin-top: 8px;
+  min-width: 140px;
+  min-height: 42px;
+}
+
+@media (max-width: 420px) {
+  .result-card { padding: 32px 18px 26px; }
+  .result-mark { width: 56px; height: 56px; font-size: 24px; }
+}

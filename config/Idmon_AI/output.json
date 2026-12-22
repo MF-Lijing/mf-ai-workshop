@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "csv": {
+    "columns": [
+      "姓名",
+      "手机号",
+      "邮箱",
+      "GitHub",
+      "当前状态",
+      "最近用AI解决的实际问题",
+      "最想带走的可运行东西",
+      "共创意向",
+      "具体说明",
+      "同意推送",
+      "渠道",
+      "录入时间"
+    ],
+    "columnMap": {
+      "visitorName": "姓名",
+      "phone": "手机号",
+      "email": "邮箱",
+      "github": "GitHub",
+      "status": "当前状态",
+      "problemSolved": "最近用AI解决的实际问题",
+      "wantToBuild": "最想带走的可运行东西",
+      "contribution": "共创意向",
+      "contributionDetail": "具体说明",
+      "consent": "同意推送",
+      "source": "渠道",
+      "createdAt": "录入时间"
+    },
+    "encoding": "UTF-8",
+    "bom": true,
+    "newline": "\r\n",
+    "quoteAll": false,
+    "evidenceSeparator": "|",
+    "customPrefix": "自定义:",
+    "filenamePattern": "校准力·铭方AI_{timestamp}.csv",
+    "timestampPattern": "yyyyMMdd-HHmm",
+    "unknownCollectorPrefix": "u",
+    "createdAtPattern": "yyyy-MM-dd HH:mm:ss"
+  },
+  "excel": {
+    "outputName": "校准力·铭方AI-共创邀请汇总.xlsx",
+    "sheets": {
+      "summary": "汇总排序",
+      "input": "问卷录入",
+      "info": "说明",
+      "stats": "分档统计"
+    },
+    "colors": {
+      "header": "000066",
+      "aFill": "FDE2E1",
+      "bFill": "FFF2CC",
+      "cFill": "FFFFFF",
+      "brand": "000066",
+      "note": "8EA9DB"
+    }
+  },
+  "digest": {
+    "enabled": false,
+    "formats": [
+      "md",
+      "html"
+    ],
+    "topN": 10,
+    "columns": [
+      "优先级",
+      "总分",
+      "姓名",
+      "手机",
+      "邮箱",
+      "GitHub",
+      "状态",
+      "共创意向",
+      "依据"
+    ]
+  }
+}

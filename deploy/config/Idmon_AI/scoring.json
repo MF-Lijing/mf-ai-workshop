@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0",
+  "method": "weighted-matrix",
+  "_note": "访客端不展示评分。真正的 S/A/B/C 分级由本机 tools/score_intake.py 按《校准力·铭方AI表单优化要求 v1.0》Part 1 规则计算，此文件只保留结构以满足六件套校验。",
+  "fit": {
+    "fitMax": 60,
+    "dimensions": [
+      {
+        "id": "status",
+        "field": "status",
+        "label": "当前状态",
+        "weights": {
+          "在职（销售/技术/产品/设计）": 0,
+          "管理（经营/业务/管理）": 0,
+          "创业者/独立开发者": 0,
+          "学生/研究者": 0,
+          "其他": 0
+        },
+        "customKeywordHits": {},
+        "customRule": "不用于访客端评分",
+        "customValue": ""
+      }
+    ],
+    "tiers": [
+      {
+        "tier": "高",
+        "min": 60
+      },
+      {
+        "tier": "中",
+        "min": 35
+      },
+      {
+        "tier": "低",
+        "min": 0
+      }
+    ]
+  },
+  "intent": {
+    "fields": {
+      "expectation": "problemSolved",
+      "email": "email",
+      "phone": "phone"
+    },
+    "intentCap": 60,
+    "expectationCap": 50,
+    "expectationSignals": [],
+    "emailPoints": 0,
+    "emailEvidence": "已留邮箱",
+    "tiers": [
+      {
+        "tier": "高",
+        "min": 40
+      },
+      {
+        "tier": "中",
+        "min": 20
+      },
+      {
+        "tier": "低",
+        "min": 0
+      }
+    ],
+    "invalidPhone": {
+      "enabled": true,
+      "forceIntentTier": "低",
+      "forceMaxPriority": "C",
+      "evidence": "手机号缺失或格式异常，已降级",
+      "pattern": "^1[3-9]\\d{9}$"
+    },
+    "note": "访客端不展示评分，仅本机脚本使用"
+  },
+  "priority": {
+    "matrix": {
+      "高|高": "A",
+      "高|中": "B",
+      "高|低": "B",
+      "中|高": "B",
+      "中|中": "C",
+      "中|低": "C",
+      "低|高": "C",
+      "低|中": "C",
+      "低|低": "C"
+    },
+    "labels": {
+      "A": "A 优先跟进",
+      "B": "B 会后培育",
+      "C": "C 观察"
+    },
+    "order": [
+      "A",
+      "B",
+      "C"
+    ],
+    "followUpAdvice": {
+      "A": "当天联系，安排 1:1 共创沟通。",
+      "B": "进入核心群，推送案例与进阶指南。",
+      "C": "发送欢迎信息与公开资料。"
+    }
+  },
+  "rank": {
+    "fitWeight": 50,
+    "intentWeight": 50,
+    "roundTo": 1,
+    "min": 0,
+    "max": 100,
+    "note": "仅用于结构校验，实际分级见 tools/score_intake.py"
+  },
+  "evidence": {
+    "separator": "|",
+    "customPrefix": "自定义:",
+    "emailEvidence": "已留邮箱"
+  }
+}

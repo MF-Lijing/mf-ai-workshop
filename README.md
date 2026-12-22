@@ -16,7 +16,7 @@
 | `functions/api/submit.js` | Pages Function 提交接口（校验、限流、去重） |
 | `config/Idmon_AI/` | 活动配置六件套（activity / branding / form / output / roles / scoring）与 logo |
 | `db/schema.sql` | D1 表结构 |
-| `deploy/` | 构建产物（`tools/build_deploy.py` 生成并部署到 Cloudflare Pages） |
+| `deploy/` | 构建产物（`tools/build_deploy.py` 生成，随 `git push` 自动部署到 Cloudflare Pages） |
 | `tools/` | 拉取/评分/报告/推送/邮件机器人/二维码海报等本机工具 |
 | `logo/` | 品牌源文件（drawio / svg / png） |
 | `tests/` | node:test 单元测试 |
@@ -27,8 +27,11 @@
 # 生成部署目录
 python -X utf8 tools/build_deploy.py --config-dir config/Idmon_AI
 
-# 部署到 Cloudflare Pages
-npx wrangler pages deploy deploy --project-name mf-ai-workshop --branch main
+# 部署到 Cloudflare Pages（统一走 git push：Pages 已接入 GitHub main，push 后自动构建）
+git add -A
+git commit -m "更新部署产物"
+git push origin main
+# 或一条命令：powershell -ExecutionPolicy Bypass -File tools/deploy_push.ps1 -Message "更新部署产物"
 
 # 拉取云端提交 → 解密 → 评分 → 生成小结
 校准力·铭方AI一键拉取统计.bat

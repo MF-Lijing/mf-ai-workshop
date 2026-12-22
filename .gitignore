@@ -2,7 +2,6 @@
 node_modules/
 wxauto/
 _JingView/
-GlobeStream3D/
 
 # 本机配置与密钥（绝不提交）
 .config/
